@@ -20,6 +20,31 @@ a{color:#FF8A3D}a:hover{color:#FFB27A}
 .lift:hover{transform:translateY(-6px);border-color:#FF8A3D !important}
 .btn{transition:transform .15s ease,background .2s ease}
 .btn:hover{transform:scale(1.04)}
+.aic{background:radial-gradient(900px 500px at 15% 0%,rgba(255,138,61,.16),transparent 60%),radial-gradient(700px 500px at 100% 100%,rgba(61,220,151,.10),transparent 60%),#0A0A0D;border-top:1px solid #22222A;border-bottom:1px solid #22222A}
+.aititle{margin:18px 0 14px;font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(40px,6vw,76px);line-height:1;background:linear-gradient(90deg,#F4F1EC 0%,#FFB27A 55%,#FF8A3D 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dot{width:8px;height:8px;border-radius:50%;background:#FF8A3D;box-shadow:0 0 12px #FF8A3D}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-bottom:22px}
+.tool{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.03);border:1px solid #26262F;border-radius:18px;padding:16px;transition:border-color .2s,transform .2s}
+.tool:hover{border-color:#FF8A3D;transform:translateY(-3px)}
+.ic{flex:none;width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:ui-monospace,Menlo,monospace;font-weight:900;font-size:18px}
+.wins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.win{background:#111116;border:1px solid #2A2A33;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.win.wide{grid-column:1/-1}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid #22222A;background:#16161C}
+.bar i{width:10px;height:10px;border-radius:50%;background:#3A3A44}.bar i:first-child{background:#FF5F57}.bar i:nth-child(2){background:#FEBC2E}.bar i:nth-child(3){background:#28C840}
+.bar span{margin-left:8px;font-size:12px;color:#7E7A73;font-family:ui-monospace,Menlo,monospace}
+.code{padding:14px;font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.6;color:#E6E2DA}
+.ok{color:#3DDC97}
+.cur{display:inline-block;width:8px;height:15px;background:#FF8A3D;vertical-align:-2px;margin-left:3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.msg{padding:9px 12px;border-radius:12px;font-size:14px;line-height:1.45;margin-bottom:8px;max-width:92%}
+.msg.me{background:#2A2A33;margin-left:auto}.msg.ai{background:#1B2620;border:1px solid #24382C}
+.prompt{background:#1A1A21;border:1px solid #2A2A33;border-radius:12px;padding:10px 12px;font-size:13px;color:#C9C4BC;margin-bottom:10px}
+.gens{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.gens img{width:100%;aspect-ratio:9/13;object-fit:cover;border-radius:10px;display:block}
+@media(max-width:640px){.gens{grid-template-columns:repeat(3,1fr)}}
+.gbtn{background:#FF8A3D;color:#111;font-weight:800;padding:4px 10px;border-radius:8px}
+
 .wgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:96px 18px;padding-bottom:56px}
 .wk{transition:transform .3s ease}
 .wk:nth-child(even){transform:translateY(56px)}
@@ -269,32 +294,42 @@ a{color:#FF8A3D}a:hover{color:#FFB27A}
 </div>
 </div>
 
-<div id="community" style="background: #F4F1EC; color: #121212; padding: 88px 0">
-<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
-<div style="flex: 999 1 520px; min-width: 0">
-<div style="color: #C2541A; font-weight: 800; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px">Обучение по подписке</div>
-<h2 style="margin: 0 0 16px; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(36px, 5.4vw, 68px); line-height: 1.0">AI Community</h2>
-<p style="margin: 0 0 30px; font-size: 18px; line-height: 1.6; color: #3B3833; max-width: 620px">Учим делать AI-мультики и собирать проекты с ИИ: Claude Code, Codex и Higgsfield. Для новичков — с нуля и до первых результатов.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; max-width: 640px">
-<div style="background: #FFFFFF; border: 1px solid #E2DDD4; border-radius: 16px; padding: 18px 20px">
-<div style="font-weight: 800; font-size: 17px; margin-bottom: 6px">Claude Code</div>
-<div style="font-size: 15px; line-height: 1.5; color: #57524B">Собираем сайты, лендинги и ботов с ИИ: от идеи до публикации, без опыта в программировании.</div>
+<div id="community" class="aic" style="padding: 96px 0; color: #F4F1EC">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; position: relative">
+<div style="flex: 999 1 560px; min-width: 0">
+<div style="display:inline-flex;gap:8px;align-items:center;border:1px solid #3A2A1E;background:rgba(255,138,61,.08);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#FF8A3D"><span class="dot"></span>Обучение по подписке</div>
+<h2 class="aititle">AI Community</h2>
+<p style="margin: 0 0 28px; font-size: 18px; line-height: 1.6; color: #C9C4BC; max-width: 620px">Учим работать с ИИ на практике: собирать сайты и ботов в Claude Code и Codex, делать AI-мультики в Higgsfield. С нуля и до первых результатов.</p>
+<div class="tools">
+<div class="tool"><div class="ic" style="background:#D97757;color:#1A1A1A">&gt;_</div><div><div style="font-weight:800;font-size:17px">Claude Code</div><div style="font-size:14px;line-height:1.45;color:#A39E96;margin-top:4px">Сайты, лендинги и боты с ИИ — прямо из терминала.</div></div></div>
+<div class="tool"><div class="ic" style="background:#F4F1EC;color:#111">{ }</div><div><div style="font-weight:800;font-size:17px">Codex · ChatGPT</div><div style="font-size:14px;line-height:1.45;color:#A39E96;margin-top:4px">Второй агент для кода: когда что выбрать и как вести проект.</div></div></div>
+<div class="tool"><div class="ic" style="background:#FF8A3D;color:#111">▶</div><div><div style="font-weight:800;font-size:17px">AI-мультики</div><div style="font-size:14px;line-height:1.45;color:#A39E96;margin-top:4px">Персонаж по фото, сценарий с хуком, анимация, монтаж.</div></div></div>
+<div class="tool"><div class="ic" style="background:linear-gradient(135deg,#C6F432,#3DDC97);color:#111">✦</div><div><div style="font-weight:800;font-size:17px">Higgsfield</div><div style="font-size:14px;line-height:1.45;color:#A39E96;margin-top:4px">Подробно: модели, настройки, промпты, экономия кредитов.</div></div></div>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #E2DDD4; border-radius: 16px; padding: 18px 20px">
-<div style="font-weight: 800; font-size: 17px; margin-bottom: 6px">Codex от ChatGPT</div>
-<div style="font-size: 15px; line-height: 1.5; color: #57524B">Второй инструмент вайб-кодинга: когда что выбрать и как вести проект с ИИ.</div>
+<div class="wins">
+<div class="win"><div class="bar"><i></i><i></i><i></i><span>claude — ~/landing</span></div>
+<div class="code"><div><span style="color:#D97757">✻</span> Claude Code</div>
+<div style="color:#7E7A73;margin-top:6px">&gt; сделай лендинг для студии AI-мультиков</div>
+<div style="margin-top:8px"><span class="ok">✓</span> index.html — hero, работы, цены</div>
+<div><span class="ok">✓</span> видео-галерея 9:16</div>
+<div><span class="ok">✓</span> кнопки в Telegram</div>
+<div><span class="ok">✓</span> опубликовано на GitHub Pages</div>
+<div style="margin-top:6px">&gt; <span class="cur"></span></div></div></div>
+<div class="win"><div class="bar"><i></i><i></i><i></i><span>Codex · ChatGPT</span></div>
+<div class="code" style="font-family:Manrope,sans-serif">
+<div class="msg me">Напиши Telegram-бота для записи клиентов</div>
+<div class="msg ai">Готово: bot.py, команды /start и /book, запись в таблицу. Запускаю тесты…</div>
+<div style="margin-top:6px;font-family:ui-monospace,monospace;font-size:12px"><span class="ok">●</span> 12 passed <span style="color:#7E7A73">· 0.8s</span></div>
+</div></div>
+<div class="win wide"><div class="bar"><i></i><i></i><i></i><span>Генерация · AI-мультик</span></div>
+<div style="padding:14px">
+<div class="prompt">3D cartoon, Pixar style, строитель на стройке получает зарплату, golden hour<span class="cur"></span></div>
+<div class="gens"><img src="shot1.jpg" alt=""><img src="m_bd1.jpg" alt=""><img src="m_rac1.jpg" alt=""><img src="m_tr2.jpg" alt=""><img src="m_ski1.jpg" alt=""><img src="m_al1.jpg" alt=""></div>
+<div style="display:flex;justify-content:space-between;margin-top:10px;font-size:12px;color:#A39E96"><span>Image → Video · 9:16 · 5 c</span><span class="gbtn">Сгенерировать</span></div>
+</div></div>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #E2DDD4; border-radius: 16px; padding: 18px 20px">
-<div style="font-weight: 800; font-size: 17px; margin-bottom: 6px">AI-мультики</div>
-<div style="font-size: 15px; line-height: 1.5; color: #57524B">Персонажи по фото, сценарии с хуком, анимация и монтаж — как сделан каждый наш ролик.</div>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #E2DDD4; border-radius: 16px; padding: 18px 20px">
-<div style="font-weight: 800; font-size: 17px; margin-bottom: 6px">Higgsfield подробно</div>
-<div style="font-size: 15px; line-height: 1.5; color: #57524B">Пошаговое обучение: модели, настройки, промпты и как не сливать кредиты.</div>
-</div>
-</div>
-</div>
-<div style="flex: 1 1 340px; background: #121212; color: #F4F1EC; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<div style="flex: 1 1 340px; background: linear-gradient(160deg,#1E1A17,#121214); color: #F4F1EC; border-radius: 28px; padding: 32px; border: 1px solid #3A2A1E; box-shadow: 0 30px 80px rgba(255,138,61,.15); position: sticky; top: 90px; display: flex; flex-direction: column; gap: 20px">
 <div style="font-size: 15px; font-weight: 700; color: #A39E96; text-transform: uppercase; letter-spacing: 0.1em">AI Community</div>
 <div style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: 54px; line-height: 1; white-space: nowrap">499 ₽<span style="font-size: 20px; font-weight: 700; color: #A39E96"> / месяц</span></div>
 <div style="display: flex; flex-direction: column; gap: 12px">
