@@ -45,18 +45,24 @@ a{color:#FF8A3D}a:hover{color:#FFB27A}
 @media(max-width:640px){.gens{grid-template-columns:repeat(3,1fr)}}
 .gbtn{background:#FF8A3D;color:#111;font-weight:800;padding:4px 10px;border-radius:8px}
 
-.wgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:96px 18px;padding-bottom:56px}
-.wk{transition:transform .3s ease}
-.wk:nth-child(even){transform:translateY(56px)}
-.wk:hover{transform:translateY(-6px) rotate(-1deg)}
-.wk:nth-child(even):hover{transform:translateY(50px) rotate(1deg)}
-.wkv{position:relative;border-radius:20px;overflow:hidden;border:1px solid #26262F;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.45)}
-.wk:hover .wkv{border-color:#FF8A3D}
+.wwrap{position:relative}
+.wgrid{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;padding:8px 24px 28px;margin:0 -24px;scrollbar-width:none;overscroll-behavior-x:contain}
+.wgrid::-webkit-scrollbar{display:none}
+.wk{flex:0 0 250px;scroll-snap-align:center}
+.wkv{position:relative;border-radius:20px;overflow:hidden;border:1px solid #26262F;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.45);cursor:pointer;transition:border-color .2s,transform .25s}
+.wk.on .wkv{border-color:#FF8A3D;transform:scale(1.02)}
 .wkv video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
-.tag{position:absolute;top:10px;left:10px;background:rgba(13,13,16,.78);backdrop-filter:blur(6px);color:#FF8A3D;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;pointer-events:none}
+.pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .2s}
+.pl b{width:64px;height:64px;border-radius:50%;background:rgba(255,138,61,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.pl b:after{content:"";margin-left:5px;border-left:20px solid #111;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.wk.on .pl{opacity:0}
+.prg{position:absolute;left:0;bottom:0;height:4px;background:#FF8A3D;width:0}
 .wkt{font-family:Unbounded,sans-serif;font-weight:700;font-size:15px;line-height:1.25;padding:12px 4px 0;color:#F4F1EC}
-@media(max-width:1000px){.wgrid{grid-template-columns:repeat(3,1fr);row-gap:80px}.wk:nth-child(even){transform:none}.wk:nth-child(3n+2){transform:translateY(40px)}.wk:nth-child(even):hover,.wk:nth-child(3n+2):hover{transform:translateY(-6px)}}
-@media(max-width:640px){.wgrid{grid-template-columns:repeat(2,1fr);gap:64px 12px}.wk:nth-child(n){transform:none}.wk:nth-child(even){transform:translateY(36px)}.wkt{font-size:13px}}
+.arr{position:absolute;top:42%;z-index:2;width:48px;height:48px;border-radius:50%;border:1px solid #33333D;background:rgba(13,13,16,.85);color:#F4F1EC;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.arr:hover{border-color:#FF8A3D;color:#FF8A3D}
+.arr.l{left:-8px}.arr.r{right:-8px}
+@media(max-width:700px){.wk{flex-basis:72vw}.arr{display:none}.wkt{font-size:14px}}
+@media(max-width:760px){.nav{display:none}}
 
 </style>
 <style>html{scroll-behavior:smooth}*{box-sizing:border-box}</style>
@@ -64,7 +70,7 @@ a{color:#FF8A3D}a:hover{color:#FFB27A}
 <body>
 <div style="min-height: 100vh; background: #0D0D10; color: #F4F1EC; font-family: Manrope, system-ui, sans-serif; overflow: hidden">
 
-<div style="position: sticky; top: 0; z-index: 10; background: rgba(13,13,16,0.86); backdrop-filter: blur(10px); border-bottom: 1px solid #22222A">
+<div class="nav" style="position: sticky; top: 0; z-index: 10; background: rgba(13,13,16,0.86); backdrop-filter: blur(10px); border-bottom: 1px solid #22222A">
 <div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
 <a href="#top" style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: 20px; color: #F4F1EC; text-decoration: none">AI·МУЛЬТ</a>
 <div style="display: flex; flex-wrap: wrap; gap: 22px; font-size: 15px; font-weight: 600">
@@ -79,10 +85,8 @@ a{color:#FF8A3D}a:hover{color:#FFB27A}
 
 <div id="top" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 56px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
 <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<div style="display: inline-flex; align-self: flex-start; gap: 8px; align-items: center; border: 1px solid #33333D; border-radius: 999px; padding: 8px 14px; font-size: 14px; color: #C9C4BC">
-<span style="width: 8px; height: 8px; border-radius: 50%; background: #3DDC97"></span>3D-мультики с ИИ · под заказ и своими руками
-</div>
-<h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(38px, 6vw, 72px); line-height: 1.02; letter-spacing: -0.02em">Мультики, которые <span style="color: #FF8A3D">досматривают</span> до конца</h1>
+<a href="#community" style="display: inline-flex; align-self: flex-start; gap: 8px; align-items: center; border: 1px solid #3A2A1E; background: rgba(255,138,61,.08); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 800; color: #FF8A3D; text-decoration: none"><span style="width: 8px; height: 8px; border-radius: 50%; background: #3DDC97"></span>AI Community · учим делать самим →</a>
+<h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(28px, 8.2vw, 72px); line-height: 1.04; letter-spacing: -0.02em">Мультики, которые <span style="color: #FF8A3D">досматривают</span> до конца</h1>
 <p style="margin: 0; font-size: 20px; line-height: 1.55; color: #C9C4BC; max-width: 560px">Снимаем 3D-мультфильмы с ИИ для бизнеса, праздников и подарков. По вашему фото, с вашей историей и музыкой. А тех, кто хочет делать сам, учим в AI Community.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px">
 <a class="btn" href="https://t.me/advert_ma?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BA.%20%D0%98%D0%B4%D0%B5%D1%8F%3A%20" target="_blank" rel="noopener" style="background: #FF8A3D; color: #121212; font-weight: 800; font-size: 17px; padding: 16px 26px; border-radius: 14px; text-decoration: none">Заказать мультик</a>
@@ -156,48 +160,50 @@ a{color:#FF8A3D}a:hover{color:#FFB27A}
 <div style="max-width: 760px; margin-bottom: 40px">
 <div style="color: #FF8A3D; font-weight: 800; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px">Наши работы</div>
 <h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(30px, 4vw, 48px); line-height: 1.08">Реклама, праздники, сериалы — <span style="color: #FF8A3D">всё вперемешку</span></h2>
-<p style="margin: 14px 0 0; color: #C9C4BC; font-size: 18px; line-height: 1.55">Герои — по фото реальных людей. Нажмите на ролик и включите звук.</p>
+<p style="margin: 14px 0 0; color: #C9C4BC; font-size: 18px; line-height: 1.55">Герои — по фото реальных людей. Листайте вбок и нажмите на ролик — он включится со звуком.</p>
 </div>
+<div class="wwrap"><button class="arr l" aria-label="Назад" onclick="document.querySelector('.wgrid').scrollBy({left:-540,behavior:'smooth'})">‹</button><button class="arr r" aria-label="Вперёд" onclick="document.querySelector('.wgrid').scrollBy({left:540,behavior:'smooth'})">›</button>
 <div class="wgrid">
 <div class="wk">
-<div class="wkv"><video src="w_ski_game.mp4" poster="poster_w_ski_game.jpg" controls muted loop playsinline preload="none"></video><span class="tag">Реклама</span></div>
+<div class="wkv"><video src="w_ski_game.mp4" poster="poster_w_ski_game.jpg" playsinline preload="none"></video><div class="pl"><b></b></div><div class="prg"></div><span class="tag">Реклама</span></div>
 <div class="wkt">Школа как видеоигра</div>
 </div>
 <div class="wk">
-<div class="wkv"><video src="w_birthday.mp4" poster="poster_w_birthday.jpg" controls muted loop playsinline preload="none"></video><span class="tag">Праздник</span></div>
+<div class="wkv"><video src="w_birthday.mp4" poster="poster_w_birthday.jpg" playsinline preload="none"></video><div class="pl"><b></b></div><div class="prg"></div><span class="tag">Праздник</span></div>
 <div class="wkt">Сюрприз на день рождения</div>
 </div>
 <div class="wk">
-<div class="wkv"><video src="w_raccoon.mp4" poster="poster_w_raccoon.jpg" controls muted loop playsinline preload="none"></video><span class="tag">Сериал</span></div>
+<div class="wkv"><video src="w_raccoon.mp4" poster="poster_w_raccoon.jpg" playsinline preload="none"></video><div class="pl"><b></b></div><div class="prg"></div><span class="tag">Сериал</span></div>
 <div class="wkt">Енот и кот</div>
 </div>
 <div class="wk">
-<div class="wkv"><video src="w_ski_miami.mp4" poster="poster_w_ski_miami.jpg" controls muted loop playsinline preload="none"></video><span class="tag">Реклама</span></div>
+<div class="wkv"><video src="w_ski_miami.mp4" poster="poster_w_ski_miami.jpg" playsinline preload="none"></video><div class="pl"><b></b></div><div class="prg"></div><span class="tag">Реклама</span></div>
 <div class="wkt">Из жары на склон</div>
 </div>
 <div class="wk">
-<div class="wkv"><video src="w_trip.mp4" poster="poster_w_trip.jpg" controls muted loop playsinline preload="none"></video><span class="tag">Подарок</span></div>
+<div class="wkv"><video src="w_trip.mp4" poster="poster_w_trip.jpg" playsinline preload="none"></video><div class="pl"><b></b></div><div class="prg"></div><span class="tag">Подарок</span></div>
 <div class="wkt">Отпуск мечты</div>
 </div>
 <div class="wk">
-<div class="wkv"><video src="v2_smooth_full.mp4" poster="poster_v2_smooth_full.jpg" controls muted loop playsinline preload="none"></video><span class="tag">История</span></div>
+<div class="wkv"><video src="v2_smooth_full.mp4" poster="poster_v2_smooth_full.jpg" playsinline preload="none"></video><div class="pl"><b></b></div><div class="prg"></div><span class="tag">История</span></div>
 <div class="wkt">Со стройки на острова</div>
 </div>
 <div class="wk">
-<div class="wkv"><video src="w_ski_reporter.mp4" poster="poster_w_ski_reporter.jpg" controls muted loop playsinline preload="none"></video><span class="tag">Реклама</span></div>
+<div class="wkv"><video src="w_ski_reporter.mp4" poster="poster_w_ski_reporter.jpg" playsinline preload="none"></video><div class="pl"><b></b></div><div class="prg"></div><span class="tag">Реклама</span></div>
 <div class="wkt">Мультяшный репортаж</div>
 </div>
 <div class="wk">
-<div class="wkv"><video src="w_aliens.mp4" poster="poster_w_aliens.jpg" controls muted loop playsinline preload="none"></video><span class="tag">Комедия</span></div>
+<div class="wkv"><video src="w_aliens.mp4" poster="poster_w_aliens.jpg" playsinline preload="none"></video><div class="pl"><b></b></div><div class="prg"></div><span class="tag">Комедия</span></div>
 <div class="wkt">Похищение храпуна</div>
 </div>
 <div class="wk">
-<div class="wkv"><video src="w_ski_mission.mp4" poster="poster_w_ski_mission.jpg" controls muted loop playsinline preload="none"></video><span class="tag">Реклама</span></div>
+<div class="wkv"><video src="w_ski_mission.mp4" poster="poster_w_ski_mission.jpg" playsinline preload="none"></video><div class="pl"><b></b></div><div class="prg"></div><span class="tag">Реклама</span></div>
 <div class="wkt">Миссия: Гудаури</div>
 </div>
 <div class="wk">
-<div class="wkv"><video src="w_ski_reels.mp4" poster="poster_w_ski_reels.jpg" controls muted loop playsinline preload="none"></video><span class="tag">Reels</span></div>
+<div class="wkv"><video src="w_ski_reels.mp4" poster="poster_w_ski_reels.jpg" playsinline preload="none"></video><div class="pl"><b></b></div><div class="prg"></div><span class="tag">Reels</span></div>
 <div class="wkt">Живая съёмка + монтаж</div>
+</div>
 </div>
 </div>
 </div>
@@ -394,5 +400,23 @@ a{color:#FF8A3D}a:hover{color:#FFB27A}
 
 <div style="border-top: 1px solid #22222A; padding: 28px 24px; text-align: center; color: #7E7A73; font-size: 14px">AI·МУЛЬТ · 3D-мультики с ИИ · связь только через Telegram</div>
 </div>
+<script>
+(function(){
+var cards=[].slice.call(document.querySelectorAll('.wk'));
+function stop(c){var v=c.querySelector('video');v.pause();c.classList.remove('on');}
+cards.forEach(function(c){
+ var v=c.querySelector('video'),bar=c.querySelector('.prg');
+ c.querySelector('.wkv').addEventListener('click',function(){
+  if(c.classList.contains('on')){stop(c);return;}
+  cards.forEach(function(o){if(o!==c)stop(o);});
+  v.muted=false;v.preload='auto';c.classList.add('on');
+  var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;v.play();});
+ });
+ v.addEventListener('timeupdate',function(){if(v.duration)bar.style.width=(v.currentTime/v.duration*100)+'%';});
+ v.addEventListener('ended',function(){c.classList.remove('on');bar.style.width='0';});
+ v.addEventListener('pause',function(){c.classList.remove('on');});
+});
+})();
+</script>
 </body>
 </html>
