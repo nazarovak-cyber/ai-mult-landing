@@ -43,6 +43,8 @@ a{color:#FF8A3D}a:hover{color:#FFB27A}
 .gens{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
 .gens img{width:100%;aspect-ratio:9/13;object-fit:cover;border-radius:10px;display:block}
 @media(max-width:640px){.gens{grid-template-columns:repeat(3,1fr)}}
+.mjoin{display:none;background:#FF8A3D;color:#121212;font-weight:800;font-size:17px;padding:16px 22px;border-radius:14px;text-decoration:none;text-align:center;margin:0 0 24px}
+@media(max-width:760px){.mjoin{display:block}}
 .gbtn{background:#FF8A3D;color:#111;font-weight:800;padding:4px 10px;border-radius:8px}
 
 .wwrap{position:relative}
@@ -91,7 +93,7 @@ a{color:#FF8A3D}a:hover{color:#FFB27A}
 <p style="margin: 0; font-size: 20px; line-height: 1.55; color: #C9C4BC; max-width: 560px">Снимаем 3D-мультфильмы с ИИ для бизнеса, праздников и подарков. По вашему фото, с вашей историей и музыкой. А тех, кто хочет делать сам, учим в AI Community.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px">
 <a class="btn" href="https://t.me/advert_ma?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BA.%20%D0%98%D0%B4%D0%B5%D1%8F%3A%20" target="_blank" rel="noopener" style="background: #FF8A3D; color: #121212; font-weight: 800; font-size: 17px; padding: 16px 26px; border-radius: 14px; text-decoration: none">Заказать мультик</a>
-<a class="btn" href="#community" style="background: #1C1C23; color: #F4F1EC; font-weight: 700; font-size: 17px; padding: 16px 26px; border-radius: 14px; text-decoration: none; border: 1px solid #33333D">AI Community · 499 ₽</a>
+<a class="btn" href="#community" style="background: #1C1C23; color: #F4F1EC; font-weight: 700; font-size: 17px; padding: 16px 26px; border-radius: 14px; text-decoration: none; border: 1px solid #33333D">Вступить в комьюнити</a>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 28px; padding-top: 8px; color: #A39E96; font-size: 15px">
 <div><b style="display: block; color: #F4F1EC; font-size: 22px; font-family: Unbounded, sans-serif">9:16</b>под Reels, Shorts, TikTok</div>
@@ -307,6 +309,7 @@ a{color:#FF8A3D}a:hover{color:#FFB27A}
 <div style="display:inline-flex;gap:8px;align-items:center;border:1px solid #3A2A1E;background:rgba(255,138,61,.08);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#FF8A3D"><span class="dot"></span>Обучение по подписке</div>
 <h2 class="aititle">AI Community</h2>
 <p style="margin: 0 0 28px; font-size: 18px; line-height: 1.6; color: #C9C4BC; max-width: 620px">Учим работать с ИИ на практике: собирать сайты и ботов в Claude Code и Codex, делать AI-мультики в Higgsfield. С нуля и до первых результатов.</p>
+<a class="btn mjoin" href="https://t.me/advert_ma?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B2%D1%81%D1%82%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%B2%20AI%20Community%20%D0%B7%D0%B0%20499%20%E2%82%BD/%D0%BC%D0%B5%D1%81." target="_blank" rel="noopener">Вступить в комьюнити · 499 ₽</a>
 <div class="tools">
 <div class="tool"><div class="ic" style="background:#D97757;color:#1A1A1A">&gt;_</div><div><div style="font-weight:800;font-size:17px">Claude Code</div><div style="font-size:14px;line-height:1.45;color:#A39E96;margin-top:4px">Сайты, лендинги и боты с ИИ — прямо из терминала.</div></div></div>
 <div class="tool"><div class="ic" style="background:#F4F1EC;color:#111">{ }</div><div><div style="font-weight:800;font-size:17px">Codex · ChatGPT</div><div style="font-size:14px;line-height:1.45;color:#A39E96;margin-top:4px">Второй агент для кода: когда что выбрать и как вести проект.</div></div></div>
@@ -338,16 +341,14 @@ a{color:#FF8A3D}a:hover{color:#FFB27A}
 </div>
 <div style="flex: 1 1 300px; min-width: 0; background: linear-gradient(160deg,#1E1A17,#121214); color: #F4F1EC; border-radius: 28px; padding: 32px; border: 1px solid #3A2A1E; box-shadow: 0 30px 80px rgba(255,138,61,.15); position: sticky; top: 90px; display: flex; flex-direction: column; gap: 20px">
 <div style="font-size: 15px; font-weight: 700; color: #A39E96; text-transform: uppercase; letter-spacing: 0.1em">AI Community</div>
-<div style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(40px, 11vw, 54px); line-height: 1; white-space: nowrap">499 ₽<span style="font-size: 20px; font-weight: 700; color: #A39E96"> / месяц</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px"><span style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: clamp(40px, 11vw, 54px); line-height: 1; white-space: nowrap">499 ₽</span><span style="font-size: 18px; font-weight: 700; color: #A39E96">/ месяц</span></div>
 <div style="display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; gap: 12px; font-size: 16px; line-height: 1.45"><span style="color: #FF8A3D; font-weight: 900">✓</span>Claude Code</div>
 <div style="display: flex; gap: 12px; font-size: 16px; line-height: 1.45"><span style="color: #FF8A3D; font-weight: 900">✓</span>Codex от ChatGPT</div>
 <div style="display: flex; gap: 12px; font-size: 16px; line-height: 1.45"><span style="color: #FF8A3D; font-weight: 900">✓</span>Работа с AI-мультиками</div>
 <div style="display: flex; gap: 12px; font-size: 16px; line-height: 1.45"><span style="color: #FF8A3D; font-weight: 900">✓</span>Подробное обучение по Higgsfield</div>
 </div>
-<a class="btn" href="https://t.me/advert_ma?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B2%D1%81%D1%82%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%B2%20AI%20Community%20%D0%B7%D0%B0%20499%20%E2%82%BD/%D0%BC%D0%B5%D1%81." target="_blank" rel="noopener" style="background: #FF8A3D; color: #121212; font-weight: 800; font-size: 17px; padding: 16px 22px; border-radius: 14px; text-decoration: none; text-align: center">Вступить в Telegram</a>
-<a href="https://higgsfield.ai" target="_blank" rel="noopener sponsored" style="color: #F4F1EC; font-weight: 700; font-size: 15px; text-align: center">Оформить Higgsfield по нашей ссылке</a>
-<div style="font-size: 13px; line-height: 1.5; color: #A39E96">Ссылка на Higgsfield партнёрская: за подписку по ней мы получаем вознаграждение от Higgsfield. Для вас цена та же.</div>
+<a class="btn" href="https://t.me/advert_ma?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B2%D1%81%D1%82%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%B2%20AI%20Community%20%D0%B7%D0%B0%20499%20%E2%82%BD/%D0%BC%D0%B5%D1%81." target="_blank" rel="noopener" style="background: #FF8A3D; color: #121212; font-weight: 800; font-size: 17px; padding: 16px 22px; border-radius: 14px; text-decoration: none; text-align: center">Вступить в комьюнити</a>
 </div>
 </div>
 </div>
