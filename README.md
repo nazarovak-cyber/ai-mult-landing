@@ -1,4 +1,4 @@
-# AI·МУЛЬТ — лендинг
+# AI Community — лендинг
 
 Одностраничный сайт: 3D-мультики с ИИ под заказ и AI Community (Claude Code, Codex, Higgsfield) за 499 ₽ в месяц.
 
