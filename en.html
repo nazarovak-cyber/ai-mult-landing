@@ -20,8 +20,13 @@ a{color:#FF8A3D}a:hover{color:#FFB27A}
 .fl{animation:fl 6s ease-in-out infinite}
 .lift{transition:transform .25s ease,border-color .25s ease}
 .lift:hover{transform:translateY(-6px);border-color:#FF8A3D !important}
-.btn{transition:transform .15s ease,background .2s ease}
-.btn:hover{transform:scale(1.04)}
+.btn{position:relative;overflow:hidden;isolation:isolate;transition:transform .15s ease,background .2s ease,box-shadow .2s ease;animation:btnglow 2.8s ease-in-out infinite}
+.btn::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:45%;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.08) 25%,rgba(255,255,255,.65) 50%,rgba(255,255,255,.08) 75%,transparent 100%);transform:skewX(-20deg);animation:shine 2.8s ease-in-out infinite;pointer-events:none;z-index:1}
+.btn:hover{transform:scale(1.04);box-shadow:0 0 0 1px rgba(255,138,61,.6),0 10px 36px rgba(255,138,61,.55)}
+.btn:active{transform:scale(.97)}
+@keyframes shine{0%{left:-60%}55%,100%{left:130%}}
+@keyframes btnglow{0%,100%{box-shadow:0 0 0 rgba(255,138,61,0)}50%{box-shadow:0 6px 28px rgba(255,138,61,.45)}}
+@media(prefers-reduced-motion:reduce){.btn,.btn::after{animation:none}}
 .lang{display:inline-flex;border:1px solid #33333D;border-radius:999px;padding:3px;background:rgba(13,13,16,.85);backdrop-filter:blur(8px)}
 .lang a{color:#A39E96;text-decoration:none;font-weight:800;font-size:13px;letter-spacing:.06em;padding:7px 12px;border-radius:999px}
 .lang a.on{background:#FF8A3D;color:#121212}
